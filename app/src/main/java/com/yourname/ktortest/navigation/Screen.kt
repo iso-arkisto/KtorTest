@@ -10,4 +10,5 @@ sealed class Screen(val route: String) {
         }
     }
     object Search: Screen("search_screen")
+    object Create : Screen("create_screen")
 }
