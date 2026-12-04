@@ -16,4 +16,7 @@ interface LanguageRemoteKeyDao {
 
     @Query("DELETE FROM languageremotekey")
     suspend fun deleteAllRemoteKeys()
+
+    @Query("SELECT * FROM languageremotekey ORDER BY id DESC LIMIT 1")
+    suspend fun getLatestRemoteKey(): LanguageRemoteKey?
 }
