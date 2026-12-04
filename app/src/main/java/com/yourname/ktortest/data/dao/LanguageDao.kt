@@ -20,4 +20,7 @@ interface LanguageDao {
 
     @Query("DELETE FROM languages")
     suspend fun deleteAllLanguages()
+
+    @Query("SELECT COUNT(*) FROM languages")
+    suspend fun getLanguageCount(): Int
 }
