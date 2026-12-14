@@ -8,19 +8,13 @@ class DatabaseConverter {
 
     @TypeConverter
     fun convertListToString(list: List<String>): String {
-        val stringBuilder = StringBuilder()
-
-        for(item in list) {
-            stringBuilder.append(item).append(separator)
-        }
-
-        stringBuilder.setLength(stringBuilder.length - separator.length)
-
-        return stringBuilder.toString()
+        if (list.isEmpty()) return ""
+        return list.joinToString(separator)
     }
 
     @TypeConverter
     fun convertStringToList(string: String): List<String> {
+        if(string.isBlank()) return emptyList()
         return string.split(separator)
     }
 }
