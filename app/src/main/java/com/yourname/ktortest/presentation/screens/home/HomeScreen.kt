@@ -3,9 +3,12 @@ package com.yourname.ktortest.presentation.screens.home
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -21,6 +24,16 @@ fun HomeScreen(
 
     Scaffold(
         modifier = Modifier.systemBarsPadding(),
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { navController.navigate(Screen.Create.route) }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Create"
+                )
+            }
+        },
         topBar = {
             HomeTopBar(
                 onSearchClicked = { navController.navigate(Screen.Search.route) }
