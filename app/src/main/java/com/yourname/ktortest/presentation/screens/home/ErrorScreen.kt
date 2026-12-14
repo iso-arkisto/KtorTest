@@ -35,6 +35,7 @@ import com.yourname.ktortest.R
 import com.yourname.ktortest.ui.theme.DarkGray
 import com.yourname.ktortest.ui.theme.LightGray
 import com.yourname.ktortest.ui.theme.SMALL_PADDING
+import retrofit2.HttpException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 
@@ -115,9 +116,18 @@ fun isDarkTheme(): Boolean {
 }
 
 private fun parseErrorMessage(error: LoadState.Error): String {
-    return when(error.error) {
+    val throwable = error.error
+
+    return when(throwable) {
         is SocketTimeoutException -> { "Server is unavailable" }
         is ConnectException -> { "No internet connection" }
+        is HttpException -> {
+            when(throwable.code()) {
+                in 400..499 -> "Client error: ${throwable.code()}"
+                in 500..599 -> "Server error: ${throwable.code()}"
+                else -> "Unknown error: ${throwable.code()}"
+            }
+        }
         else -> { "Unknown error" }
     }
 }
